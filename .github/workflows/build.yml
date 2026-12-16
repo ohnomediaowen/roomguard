@@ -32,7 +32,7 @@ jobs:
     name: ${{ matrix.name }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Version
         shell: bash
@@ -85,7 +85,7 @@ jobs:
           cp README.md dist/RoomGuard-Linux/
           cd dist && tar czf "RoomGuard-$VERSION-Linux.tar.gz" RoomGuard-Linux && rm -rf RoomGuard-Linux
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: RoomGuard-${{ matrix.name }}-installer
           path: dist/*
