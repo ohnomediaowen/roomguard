@@ -90,10 +90,16 @@ Factory presets: *Mic - MC / Hype*, *Mic - Loud Club*, *DJ Master - Turntable Ho
 
 ## 5. Getting the plugin files
 
-### Option 1 — let GitHub build it (no tools needed)
-1. Create a GitHub repository and upload this folder (keep `.github/workflows/build.yml`).
-2. Open the repo's **Actions** tab; the *build* workflow runs automatically.
-3. When it finishes (~10–15 min), download **RoomGuard-Windows**, **RoomGuard-macOS** or **RoomGuard-Linux**.
+### Option 1 — let GitHub build the installers (no tools needed)
+1. Open the repo's **Actions** tab and click the latest **Build installers** run
+   (or click **Build installers → Run workflow** to start one).
+2. When it finishes (~15–20 min), scroll to **Artifacts** and download
+   **RoomGuard-Windows-installer** (`.exe`) or **RoomGuard-macOS-installer** (`.pkg`).
+3. Run it. Windows: if SmartScreen warns, click *More info → Run anyway*.
+   Mac: if it is blocked, open *System Settings → Privacy & Security* and click *Open Anyway*.
+   The installer puts `RoomGuard.vst3` in the system VST3 folder (plus the AU on Mac) and the
+   standalone app in Program Files / Applications.
+4. Push a tag such as `v1.0.1` to also publish the installers as a GitHub Release.
 
 ### Option 2 — build locally
 Requirements: CMake 3.22+, and Visual Studio 2022 (Windows, "Desktop development with C++"),
@@ -105,7 +111,7 @@ cmake --build build --config Release --parallel
 Results are in `build/RoomGuard_artefacts/Release/` (`VST3/`, `AU/`, `Standalone/`).
 
 ### Install
-* **Windows:** copy `RoomGuard.vst3` to `C:\Program Files\Common Files\VST3\`. `RoomGuard.exe` runs anywhere.
+* **Windows:** run `RoomGuard-<version>-Windows.exe`, or copy `RoomGuard.vst3` to `C:\Program Files\Common Files\VST3\`. `RoomGuard.exe` runs anywhere.
 * **macOS:** copy `RoomGuard.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and `RoomGuard.component` to
   `~/Library/Audio/Plug-Ins/Components/`. Because the build is not notarized, clear the download flag once:
   `xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/RoomGuard.vst3 ~/Library/Audio/Plug-Ins/Components/RoomGuard.component`
